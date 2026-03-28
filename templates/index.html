@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Credit Risk Estimator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="/static/script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Credit Risk Estimator</h1>
+    <p class="subtitle">Enter applicant details to predict default risk.</p>
+
+    <form id="riskForm">
+      <div class="form-row">
+        <label>Age (years)</label>
+        <input type="number" name="age" min="18" max="90" required />
+      </div>
+
+      <div class="form-row">
+        <label>Monthly Income (₹)</label>
+        <input type="number" name="income" min="10000" required />
+      </div>
+
+      <div class="form-row">
+        <label>Loan Amount (₹)</label>
+        <input type="number" name="loan_amount" min="50000" required />
+      </div>
+
+      <div class="form-row">
+        <label>Credit Score (300–900)</label>
+        <input type="number" name="credit_score" min="300" max="900" required />
+      </div>
+
+      <div class="form-row">
+        <label>Months Employed</label>
+        <input type="number" name="months_employed" min="0" required />
+      </div>
+
+      <button type="submit" class="submit-btn">Calculate Risk</button>
+    </form>
+
+    <!-- Results section (initially hidden) -->
+    <div id="result" class="result-card hidden">
+      <h2>Risk Result</h2>
+
+      <!-- Animated gauge -->
+      <div class="gauge">
+        <div class="gauge-bar" id="gaugeBar"></div>
+      </div>
+
+      <div class="risk-info">
+        <p>Risk Category: <strong id="riskLabel">?</strong></p>
+        <p>Internal Risk Score: <span id="riskScore">?</span></p>
+        <p id="recommendation">...</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
